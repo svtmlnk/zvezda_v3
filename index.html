@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-intro">
+<html lang="ru" class="is-intro">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,8 +64,9 @@
       src="https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=initCaptcha"
       defer
     ></script>
+    <link rel="stylesheet" href="./cookie-consent.css?v=1.0.0" />
   </head>
-  <body>
+  <body data-cookie-site="zvezda">
     <!-- ==================== INTRO ==================== -->
     <div class="intro" id="intro" aria-hidden="true">
       <svg
@@ -212,6 +213,7 @@
         </g>
       </svg>
     </div>
+    
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
       <a class="logo" href="#top">
@@ -640,6 +642,12 @@
                 >
               </li>
               <li class="site-footer__item">
+                <a class="site-footer__link" href="./cookie-policy.html">Политика использования cookie</a>
+              </li>
+              <li class="site-footer__item">
+                <button class="site-footer__link cc-footer-link" type="button" data-cookie-open>Настройки cookie</button>
+              </li>
+              <li class="site-footer__item">
                 <a class="site-footer__link" href="#requisites">Реквизиты</a>
               </li>
             </ul>
@@ -652,6 +660,7 @@
       </div>
     </footer>
   </body>
+  <script src="./cookie-consent.js?v=1.0.0"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="./script.js?v=1.0.3"></script>
 </html>

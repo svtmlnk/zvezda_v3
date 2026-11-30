@@ -189,3 +189,30 @@ if (v) {
 AOS.init({
   once: true,
 });
+
+// Убираем # из адреса при клике по якорным ссылкам
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    const target =
+      href === "#top" ? document.documentElement : document.querySelector(href);
+
+    if (!target) return;
+
+    event.preventDefault();
+
+    if (href === "#top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+  });
+});
